@@ -1,0 +1,427 @@
+/* ==========================================================
+   Get Construction - main stylesheet (every website page)
+
+   1.  Fonts and colours
+   2.  Basic page styles
+   3.  Background video and scroll bar
+   4.  Header and menu
+   5.  Buttons
+   6.  Cards and photos
+   7.  Layout (page widths, grids, section headings)
+   8.  Text styles and headings
+   9.  Home page
+   10. Review cards
+   11. Quote form (pop-up)
+   12. Footer
+   13. Spacing helpers
+   14. Animations
+   15. Accessibility helpers
+   16. Small screens (phones)
+
+   Page styles are in their own files:
+     css/services.css - services, service pages, projects
+     css/pages.css    - gallery, about, reviews, FAQ
+   ========================================================== */
+
+
+/* ---------- 1. Fonts and colours ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root{
+  --accent: #ec4127;        /* red for text and lines */
+  --accent-fill: #cf2e17;   /* darker red behind white text (better contrast) */
+  --accent-dark: #c92c14;   /* button hover */
+  --ink: #f5f5f7;           /* main text */
+  --ink-soft: #c7c7cc;
+  --ink-mute: #8e8e93;
+  --bg: #050505;
+  --card: rgba(22,22,24,.72);
+  --card-hover: rgba(30,30,33,.82);
+  --card-active: rgba(36,36,40,.9);
+  --veil: linear-gradient(180deg, rgba(5,5,5,.55) 0%, rgba(5,5,5,.78) 60%, rgba(5,5,5,.9) 100%);
+  --img-filter: saturate(.9) contrast(1.05);
+  --line: rgba(255,255,255,.12);
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --radius: 22px;
+}
+
+
+/* ---------- 2. Basic page styles ---------- */
+*{ box-sizing:border-box; }
+html{ background:var(--bg); scroll-behavior:smooth; color-scheme:dark; }
+body{
+  margin:0; font-family:"Inter Tight", -apple-system, "SF Pro Display", system-ui, sans-serif;
+  color:var(--ink); font-size:17px; line-height:1.5; letter-spacing:-0.01em;
+  -webkit-font-smoothing:antialiased;
+}
+a{ color:var(--ink); text-decoration:none; transition:color .2s ease; }
+a:hover{ color:var(--accent); }
+::selection{ background:var(--accent-fill); color:#fff; }
+:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
+summary::-webkit-details-marker{ display:none; }
+[hidden]{ display:none !important; }   /* the hidden attribute always hides, even if a class sets display */
+img{ max-width:100%; display:block; }
+button{ font-family:inherit; }
+h1, h2{ text-wrap:balance; }
+
+/* small upercase labels use the monospaced font */
+.section-head .kicker, .step-mark-label, .brand-sub, .field .label, .footer-h,
+.eyebrow, .small-heading, .meta-line{
+  font-family:var(--mono); font-weight:500 !important; letter-spacing:.18em !important;
+}
+
+
+/* ---------- 3. Background video and scroll bar ---------- */
+#bg-layer{ position:fixed; inset:0; z-index:-2; overflow:hidden; background:#000; pointer-events:none; }
+#bg-layer img, #bg-layer video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:var(--img-filter); }
+#bg-veil{ position:fixed; inset:0; z-index:-1; background:var(--veil); pointer-events:none; }
+
+#scroll-bar-track{ position:fixed; left:0; right:0; bottom:0; z-index:30; height:2px; background:rgba(255,255,255,.08); pointer-events:none; }
+#scroll-bar{ height:100%; width:0%; background:var(--accent); box-shadow:0 0 12px var(--accent); }
+
+
+/* ---------- 4. Header and menu ---------- */
+.site-header{
+  position:sticky; top:0; z-index:40;
+  background:rgba(10,10,12,.62); border-bottom:1px solid var(--line);
+  backdrop-filter:saturate(180%) blur(20px); -webkit-backdrop-filter:saturate(180%) blur(20px);
+}
+.site-header .inner{ max-width:1280px; margin:0 auto; padding:10px 28px; display:flex; align-items:center; gap:28px; flex-wrap:wrap; }
+.brand{ display:flex; align-items:center; gap:12px; margin-right:auto; }
+.brand img{ height:38px; width:auto; background:#fff; padding:3px; border-radius:8px; }
+.brand-name{ font-weight:600; font-size:15px; letter-spacing:-0.01em; line-height:1.1; }
+.brand-sub{ display:block; font-size:9px; color:var(--ink-mute); margin-top:4px; text-transform:uppercase; }
+
+.main-nav{ display:flex; align-items:center; gap:24px; flex-wrap:wrap; }
+.main-nav a{ position:relative; font-size:13px; font-weight:500; color:var(--ink-soft); padding:4px 0; }
+.main-nav a:hover, .main-nav a.active{ color:var(--ink); }
+.main-nav a.active::after{ content:""; position:absolute; left:0; right:0; bottom:-4px; height:1px; background:var(--accent); }
+.main-nav a.btn-accent, .main-nav a.btn-accent:hover{ color:#fff; }
+
+/* menu button - only shown on phones (see section 16) */
+.nav-toggle{ display:none; width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:rgba(255,255,255,.06); cursor:pointer; place-items:center; }
+.nav-toggle-bars, .nav-toggle-bars::before, .nav-toggle-bars::after{ display:block; width:18px; height:2px; background:var(--ink); border-radius:2px; position:relative; transition:transform .3s ease, background .3s ease; }
+.nav-toggle-bars::before, .nav-toggle-bars::after{ content:""; position:absolute; left:0; }
+.nav-toggle-bars::before{ top:-6px; }
+.nav-toggle-bars::after{ top:6px; }
+/* teh three lines turn into an X when the menu is open */
+.nav-toggle[aria-expanded="true"] .nav-toggle-bars{ background:transparent; }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bars::before{ transform:translateY(6px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bars::after{ transform:translateY(-6px) rotate(-45deg); }
+
+
+/* ---------- 5. Buttons ---------- */
+.btn{
+  display:inline-flex; align-items:center; gap:8px; font-weight:600; font-size:15px; padding:13px 24px; min-height:48px;
+  border:0; cursor:pointer; border-radius:980px; font-family:inherit; letter-spacing:-0.01em; transition:all .2s ease;
+}
+.btn:hover{ transform:translateY(-2px) scale(1.03); box-shadow:0 12px 30px rgba(0,0,0,.45); }
+.btn:active{ transform:scale(.97); }
+.btn-accent{ background:var(--accent-fill); color:#fff; }
+.btn.btn-accent:hover{ background:var(--accent-dark); color:#fff; box-shadow:0 12px 30px rgba(232,55,28,.4); }
+.btn-outline{ border:1px solid rgba(255,255,255,.35); color:var(--ink); background:rgba(255,255,255,.04); }
+.btn.btn-outline:hover{ background:var(--ink); border-color:var(--ink); color:#0a0a0a; }
+.btn-sm{ padding:9px 16px; min-height:38px; font-size:13px; border-radius:980px !important; }
+.btn.btn-white, .btn.btn-white:hover{ background:#fff; color:#0a0a0a; }
+.btn.btn-light-outline{ border-color:#f3f2f2; color:#f3f2f2; background:transparent; }
+.btn-square{ border-radius:0; }
+
+
+/* ---------- 6. Cards and photos ---------- */
+/* glass card that lifts on hover (main.js also tilts it towards the mouse) */
+.tilt-card{
+  transition: transform .4s cubic-bezier(.2,.7,.3,1), background .4s ease, box-shadow .4s ease, border-color .4s ease;
+  will-change: transform; background: var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+}
+.tilt-card:hover{ background:var(--card-hover); border-color:rgba(255,255,255,.22); transform:perspective(900px) translate3d(0,-6px,20px) rotateX(2deg); box-shadow:0 30px 60px rgba(0,0,0,.55); }
+.tilt-card:active{ background:var(--card-active); transform:perspective(900px) translate3d(0,-1px,4px); }
+a.tilt-card:hover{ color:var(--ink); }
+
+.card-pad{ background:var(--card); padding:clamp(28px,3.4vw,48px); border:1px solid var(--line); border-radius:var(--radius); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); }
+
+/* photo with a fixed shape; zooms in slightly on hover */
+.img-tile{ background:rgba(255,255,255,.04); overflow:hidden; border-radius:calc(var(--radius) - 6px); }
+.tilt-card > .img-tile{ border-radius:var(--radius) var(--radius) 0 0; }
+.img-tile img{ width:100%; height:100%; object-fit:cover; filter:var(--img-filter); transition:transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.img-tile:hover img, .tilt-card:hover .img-tile img{ transform:scale(1.05); }
+.ratio-4-3{ aspect-ratio:4/3; }
+.ratio-3-2{ aspect-ratio:3/2; }
+.ratio-16-10{ aspect-ratio:16/10; }
+.ratio-4-5{ aspect-ratio:4/5; }
+.ratio-1-1{ aspect-ratio:1; }
+
+
+/* ---------- 7. Layout ---------- */
+.page-wrap{ max-width:100%; overflow-x:hidden; position:relative; z-index:0; }
+.wrap{ max-width:1280px; margin:0 auto; padding:0 28px; }
+.wrap-narrow{ max-width:1160px; margin:0 auto; padding:0 clamp(28px,3vw,44px); }
+.page{ padding:56px clamp(28px,3vw,44px) 72px; }     /* inner pages */
+.page-detail{ padding-top:40px; }                     /* service pages */
+
+/* section heading row: number, title, "see all" link */
+.section-head{ display:flex; align-items:baseline; gap:20px; flex-wrap:wrap; margin-bottom:36px; }
+.section-head .kicker{ font-size:12px; color:var(--accent); }
+.section-head h2{ font-size:clamp(34px,4.6vw,60px); font-weight:700; letter-spacing:-0.035em; line-height:1.02; margin:0; }
+.section-head .see-all{ margin-left:auto; font-size:15px; font-weight:500; color:var(--accent); }
+.section-head .see-all::after{ content:" ›"; }
+
+/* CSS Grid: auto-fit makes as many columns as fit, so no media query is needed */
+.grid-auto{ display:grid; gap:16px; }
+.grid-auto.cols-3{ grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); }
+.grid-auto.cols-320{ grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); }
+.grid-auto.cols-420{ grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr)); }
+.split{ grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:40px; align-items:start; background:none; }
+.split-300{ grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:48px; }
+.stack-2{ gap:2px; background:none; }
+.two-col{ grid-template-columns:1fr 1fr; background:none; }
+
+/* Flexbox */
+.row-wrap{ display:flex; gap:14px; flex-wrap:wrap; }
+.card-column{ display:flex; flex-direction:column; }
+
+.block{ display:block; }
+.block-pad{ display:block; padding:24px; }
+.card-text{ padding:22px 22px 26px; }
+.pad-16{ padding:16px; }
+.pad-24{ padding:24px; }
+.ruled-top{ border-top:2px solid var(--line); }
+
+
+/* ---------- 8. Text styles and headings ---------- */
+.eyebrow{ font-size:11px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); margin:0 0 18px; }
+.eyebrow-lg{ font-size:12px; font-weight:700; }
+.num-label{ font-size:11px; font-weight:600; letter-spacing:.14em; color:var(--accent); }
+.num-label-lg{ font-size:12px; }
+.accent{ color:var(--accent); }
+.lede{ font-size:18px; max-width:58ch; color:var(--ink-soft); margin:0; }
+.muted-sm{ font-size:14px; color:var(--ink-mute); }
+.muted-xs{ font-size:13px; color:var(--ink-mute); }
+.max-34{ max-width:34ch; }
+.meta-line{ font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-mute); }
+.meta-line.ruled{ border-top:1px solid var(--line); padding-top:12px; margin:0; }
+.back-link{ font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-mute); }
+.small-heading{ font-size:12px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-mute); margin:0 0 20px; }
+
+.hero-title{ font-size:clamp(40px,6.4vw,84px); font-weight:900; line-height:.98; letter-spacing:-0.03em; margin:0 0 24px; text-wrap:balance; }
+.page-title{ font-size:clamp(34px,5.2vw,68px); font-weight:900; line-height:1; letter-spacing:-0.03em; margin:0 0 20px; max-width:24ch; }
+.detail-title{ font-size:clamp(36px,5.2vw,68px); font-weight:900; line-height:1; letter-spacing:-0.03em; margin:0 0 18px; }
+.about-title{ font-size:clamp(36px,5.2vw,64px); font-weight:900; line-height:1; letter-spacing:-0.03em; margin:0 0 24px; }
+.side-title{ font-size:clamp(34px,4.8vw,60px); font-weight:900; line-height:1; letter-spacing:-0.03em; margin:0 0 20px; }
+.section-title{ font-size:clamp(26px,3.4vw,40px); font-weight:900; letter-spacing:-0.025em; margin:0 0 32px; }
+.cta-title{ font-size:clamp(32px,5vw,64px); font-weight:900; line-height:1; letter-spacing:-0.03em; margin:0; text-wrap:balance; }
+.card-title{ font-size:22px; font-weight:900; letter-spacing:-0.02em; margin:0 0 8px; }
+.project-title{ font-size:24px; font-weight:900; letter-spacing:-0.02em; margin:0 0 10px; }
+.step-title{ font-size:19px; font-weight:900; letter-spacing:-0.02em; margin:0 0 8px; }
+.small-card-title{ font-size:16px; font-weight:800; letter-spacing:-0.01em; margin:0; }
+
+
+/* ---------- 9. Home page ---------- */
+/* hero: big heading on the left, quick quote card on the right */
+.hero{ padding:clamp(40px,8vh,88px) 28px clamp(48px,10vh,96px); display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr)); gap:clamp(28px,4vw,56px); align-items:start; min-height:72vh; }
+.hero-copy{ padding:clamp(24px,3vw,40px) clamp(24px,3vw,44px) clamp(28px,3vw,44px) 0; }
+.hero-text{ font-size:18px; max-width:52ch; margin:0 0 32px; text-wrap:pretty; }
+
+.quote-card{ background:var(--card); border:1px solid var(--line); border-radius:28px; box-shadow:0 40px 80px rgba(0,0,0,.5); backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px); }
+.quote-card-pad{ padding:clamp(20px,2.4vw,34px); display:grid; gap:16px; }
+.quote-card-title{ font-size:clamp(22px,2.4vw,30px); font-weight:700; letter-spacing:-0.03em; line-height:1.1; margin:0; }
+.tile-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,124px),1fr)); gap:8px; }
+
+/* service buttons (home quote card) and budget buttons (quote form) */
+.choice-btn{
+  text-align:left; cursor:pointer; padding:12px 14px; min-height:52px; font-size:14px; font-weight:500;
+  border:1px solid var(--line); border-radius:14px; background:rgba(255,255,255,.04); color:var(--ink);
+  transition:transform .2s ease, background .2s ease, border-color .2s ease;
+}
+.choice-btn:hover{ background:rgba(255,255,255,.1); transform:translateY(-2px); }
+.choice-btn.active{ border-color:var(--accent); background:rgba(232,55,28,.12); }
+a.choice-btn{ display:flex; align-items:center; }
+a.choice-btn:hover{ color:var(--ink); border-color:var(--accent); }
+
+/* "Est. 2009 / FMB / Free quotes" strip */
+.proof{ padding:0 24px; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr)); margin-top:44px; }
+.proof-item{ padding:22px 24px 22px 0; }
+.stat-big{ font-size:26px; font-weight:900; letter-spacing:-0.02em; line-height:1; margin:0; }
+.stat-small{ font-size:13px; color:var(--ink-mute); margin:6px 0 0; }
+.home-section{ margin-top:18px; padding-top:56px; }
+
+/* red "Free, itemised quotes" banner */
+.cta-band{ margin:18px 0 0; background:var(--accent-fill); color:#f3f2f2; }
+.cta-inner{ padding:64px 28px; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:40px; align-items:end; }
+.cta-text{ font-size:17px; margin:0 0 28px; max-width:44ch; }
+.spacer-18{ height:18px; }
+
+
+/* ---------- 10. Review cards (home page and reviews page) ---------- */
+.review-card{ margin:0; padding:32px; }
+.review-card-sm{ padding:28px; }
+.review-quote{ font-size:18px; font-weight:600; letter-spacing:-0.01em; margin:0 0 20px; text-wrap:pretty; }
+.review-quote-sm{ font-size:17px; margin:0 0 16px; }
+
+
+/* ---------- 11. Quote form (pop-up) ---------- */
+/* dark background behind the form - hidden until .open is added by quote.js */
+#quote-dialog{ display:none; position:fixed; inset:0; z-index:200; padding:clamp(0px,3vw,32px); overflow-y:auto; color:var(--ink);
+  background:rgba(0,0,0,.72); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); }
+#quote-dialog.open{ display:grid; place-items:safe center; }
+#quote-dialog:focus{ outline:none; }
+#quote-panel{ width:100%; display:grid; justify-items:center; }
+#quote-dialog.open #quote-panel{ animation:q-rise .45s cubic-bezier(.2,.7,.2,1); }
+body.no-scroll{ overflow:hidden; }
+
+/* the white-bordered sheet */
+.q-sheet{ width:min(100%,780px); display:grid; gap:18px; padding:clamp(20px,3.4vw,40px); background:rgba(20,20,22,.94); border:1px solid var(--line); border-radius:28px; box-shadow:0 50px 120px rgba(0,0,0,.7); }
+.q-sheet h2{ margin:0; font-size:clamp(26px,3.6vw,40px); font-weight:700; letter-spacing:-0.035em; line-height:1.05; }
+.q-top{ display:flex; align-items:center; justify-content:space-between; }
+.q-x{ width:36px; height:36px; border-radius:50%; border:1px solid var(--line); background:rgba(255,255,255,.06); color:var(--ink); cursor:pointer; transition:background .2s ease; }
+.q-x:hover{ background:rgba(255,255,255,.16); }
+
+/* "Step 01 / 03" and the three progress bars */
+.step-mark-label{ font-size:10px; color:var(--ink-mute); }
+.step-track{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+.step-mark-bar{ height:3px; border-radius:2px; background:rgba(255,255,255,.12); transition:background .4s ease; }
+.step-mark-bar.filled{ background:var(--accent); box-shadow:0 0 10px rgba(232,55,28,.6); }
+
+/* the summary sentence: "I need help with ... in ..., budget ..." */
+.q-brief{ margin:0; font-size:clamp(15px,1.6vw,18px); line-height:1.45; color:var(--ink-soft); }
+.q-brief b{ color:var(--ink); font-weight:600; border-bottom:1px solid var(--accent); }
+.q-brief i{ font-style:normal; color:var(--ink-mute); border-bottom:1px dashed rgba(255,255,255,.3); }
+
+/* each step; slides in from the right (Continue) or left (Back) */
+.q-body{ display:grid; gap:16px; }
+.q-body.from-right{ animation:q-right .4s cubic-bezier(.2,.7,.2,1); }
+.q-body.from-left{ animation:q-left .4s cubic-bezier(.2,.7,.2,1); }
+.q-hint{ margin:-8px 0 0; font-size:14px; color:var(--ink-mute); }
+
+/* step 1: photo tiles (each is a label around a hidden checkbox) */
+.q-tiles{ display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:10px; }
+.q-tile{ display:block; position:relative; aspect-ratio:4/3; padding:0; overflow:hidden; cursor:pointer; border:1px solid var(--line); border-radius:16px; background:rgba(255,255,255,.05); color:#fff; font-size:14px; font-weight:600; transition:transform .2s ease, border-color .2s ease; }
+.q-tile input{ position:absolute; top:0; left:0; width:1px; height:1px; opacity:0; }
+.q-tile:focus-within{ outline:2px solid var(--accent); outline-offset:3px; }
+.q-tile img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.55; transition:opacity .3s ease, transform .6s ease; }
+.q-tile span{ position:absolute; left:12px; right:12px; bottom:10px; text-align:left; text-shadow:0 1px 8px rgba(0,0,0,.8); }
+.q-tile:hover{ transform:translateY(-3px); }
+.q-tile:hover img{ opacity:.8; transform:scale(1.06); }
+.q-tile.on{ border-color:var(--accent); box-shadow:0 0 0 2px var(--accent), 0 10px 30px rgba(232,55,28,.35); }
+.q-tile.on img{ opacity:.9; }
+.q-tile.on::after{ content:"✓"; position:absolute; top:8px; right:8px; width:24px; height:24px; display:grid; place-items:center; border-radius:50%; background:var(--accent-fill); font-size:13px; }
+
+/* step 2: address boxes side by side, budget buttons (labels around hidden radios) */
+.q-row{ display:flex; flex-wrap:wrap; gap:12px; }
+.q-row > *{ flex:1 1 180px; }
+.q-fieldset{ border:0; padding:0; margin:0; min-width:0; }
+.q-fieldset legend{ margin-bottom:8px; }
+.q-pills{ display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:8px; }
+.q-pills .choice-btn{ display:block; position:relative; text-align:center; }
+.q-pills input{ position:absolute; top:0; left:0; width:1px; height:1px; opacity:0; }   /* hidden inside its own label */
+.q-pills .choice-btn:focus-within{ outline:2px solid var(--accent); outline-offset:3px; }
+
+/* labels and text boxes */
+.field{ display:grid; gap:8px; align-content:start; }
+.field .label{ font-size:10px; text-transform:uppercase; color:var(--ink-mute); padding:0; }
+.field input, .field textarea{
+  width:100%; min-height:48px; padding:12px 14px; font-family:inherit; font-size:16px;
+  color:var(--ink); background:rgba(255,255,255,.06); border:1px solid var(--line); border-radius:14px; transition:border-color .2s ease, background .2s ease;
+}
+.field input:focus, .field textarea:focus{ outline:none; border-color:var(--accent); background:rgba(255,255,255,.09); }
+.field textarea{ min-height:96px; resize:vertical; }
+.field input[aria-invalid="true"]{ border-color:#ff6b55; background:rgba(255,107,85,.08); }
+
+/* error message, and the Back / Continue row */
+.q-error{ font-size:14px; font-weight:600; color:#ff6b55; }
+.q-error:empty{ display:none; }
+.q-foot{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; padding-top:16px; border-top:1px solid var(--line); }
+.q-foot .q-hint{ margin:0; }
+
+/* "Request received" screen */
+.q-done{ text-align:center; justify-items:center; }
+.q-done .q-foot{ width:100%; }
+.q-tick{ width:64px; height:64px; display:grid; place-items:center; border-radius:50%; background:var(--accent-fill); font-size:28px; box-shadow:0 0 40px rgba(232,55,28,.6); animation:q-pop .5s cubic-bezier(.2,.7,.3,1.6); }
+.q-next{ list-style:none; counter-reset:n; margin:0; padding:0; display:grid; gap:10px; text-align:left; width:100%; }
+.q-next li{ counter-increment:n; display:grid; grid-template-columns:auto 1fr; gap:2px 14px; padding:14px 16px; border:1px solid var(--line); border-radius:14px; }
+.q-next li::before{ content:"0" counter(n); grid-row:span 2; font:500 12px var(--mono); color:var(--accent); padding-top:3px; }
+.q-next span{ font-size:14px; color:var(--ink-mute); }
+
+
+/* ---------- 12. Footer ---------- */
+.site-footer{ margin-top:48px; border-top:1px solid var(--line); background:rgba(5,5,5,.88); backdrop-filter:blur(20px); }
+.footer-grid{ max-width:1280px; margin:0 auto; padding:56px 28px; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:36px; }
+.footer-grid img{ border-radius:8px; }
+.footer-h{ font-size:11px; text-transform:uppercase; color:var(--ink-mute); margin:0 0 16px; }
+.footer-logo{ height:48px; width:auto; background:#fff; padding:4px; margin-bottom:16px; }
+.footer-blurb{ font-size:14px; color:var(--ink-mute); margin:0; max-width:34ch; }
+.footer-links{ display:grid; gap:10px; font-size:14px; }
+.footer-links a{ color:var(--ink-soft); }
+.footer-links a:hover{ color:var(--ink); }
+.footer-address{ font-style:normal; }
+.footer-hours{ color:var(--ink-mute); font-weight:400; }
+.footer-bottom{ max-width:1280px; margin:0 auto; padding:0 28px 40px; }
+.footer-bottom .row{ border-top:1px solid var(--line); padding-top:20px; display:flex; gap:20px; flex-wrap:wrap; align-items:center; font-size:12px; color:var(--ink-mute); }
+.push-right{ margin-left:auto; }
+
+
+/* ---------- 13. Spacing helpers (last, so they win over the margins above) ---------- */
+.mb-0{ margin-bottom:0; }
+.mb-10{ margin-bottom:10px; }
+.mb-12{ margin-bottom:12px; }
+.mb-16{ margin-bottom:16px; }
+.mb-18{ margin-bottom:18px; }
+.mb-20{ margin-bottom:20px; }
+.mt-4{ margin-top:4px; }
+.mt-32{ margin-top:32px; }
+.pt-14, .meta-line.pt-14{ padding-top:14px; }
+.pb-32{ padding-bottom:32px; }
+.pb-40{ padding-bottom:40px; }
+.pb-48{ padding-bottom:48px; }
+.gap-10{ gap:10px; }
+
+
+/* ---------- 14. Animations ---------- */
+/* fade-in on scroll: main.js adds .reveal, then .in when the block is on screen */
+.reveal{ opacity:0; }
+.reveal.in{ animation:rise 1s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes rise{ from{ opacity:0; translate:0 48px; } to{ opacity:1; translate:0 0; } }
+
+/* quote form */
+@keyframes q-rise{ from{ opacity:0; transform:translateY(40px) scale(.97); } }
+@keyframes q-right{ from{ opacity:0; transform:translateX(40px); } }
+@keyframes q-left{ from{ opacity:0; transform:translateX(-40px); } }
+@keyframes q-pop{ from{ transform:scale(0); } }
+
+/* FAQ: an open question's number turns white */
+details[open] summary span:first-child{ color:var(--ink); }
+
+/* turn movement off for people who ask their device for less motion */
+@media (prefers-reduced-motion: reduce){
+  .reveal, .reveal.in{ opacity:1; animation:none; }
+  .btn:hover, .tilt-card:hover{ transform:none; }
+}
+
+
+/* ---------- 15. Accessibility helpers ---------- */
+/* hidden on screen but still read out by screen readers */
+.visually-hidden{ position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+/* "Skip to main content" link - appears when you press Tab */
+.skip-link{ position:absolute; left:16px; top:-80px; z-index:100; background:var(--accent-fill); color:#fff; padding:10px 18px; border-radius:980px; font-weight:600; transition:top .2s ease; }
+.skip-link:focus{ top:12px; color:#fff; }
+
+
+/* ---------- 16. Small screens (phones) ---------- */
+@media (max-width: 640px){
+  body{ font-size:16px; }
+
+  /* menu becomes a drop-down opened by the menu button */
+  .nav-toggle{ display:grid; }
+  .main-nav{ display:none; width:100%; flex-direction:column; align-items:flex-start; gap:4px; padding:8px 0 14px; }
+  .main-nav.open{ display:flex; }
+  .main-nav a{ font-size:16px; padding:10px 0; }
+  .main-nav .btn{ margin-top:8px; }
+
+  /* quote form fills the screen */
+  #quote-dialog.open{ padding:0; place-items:stretch; }
+  #quote-panel{ justify-items:stretch; }
+  .q-sheet{ border-radius:0; border:0; min-height:100%; align-content:start; }
+  .q-foot{ position:sticky; bottom:0; background:rgba(20,20,22,.96); margin:0 -20px -20px; padding:14px 20px; }
+  .q-tiles{ grid-template-columns:repeat(2,1fr); }
+}

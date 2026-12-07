@@ -1,0 +1,25 @@
+/* ==========================================================
+   Get Construction - services.css
+   Styles for: services.html, the nine service-*.html pages, projects.html
+   (loaded after styles.css, so it can use its colours and classes)
+
+   1. Service pages
+   2. Projects page
+   ========================================================== */
+
+
+/* ---------- 1. Service pages ---------- */
+/* short description under the service name */
+.detail-tagline{ font-size:19px; font-weight:600; margin:0 0 20px; max-width:44ch; }
+.detail-blurb{ font-size:17px; color:var(--ink-soft); margin:0 0 32px; max-width:54ch; text-wrap:pretty; }
+
+/* "what's included" list, one line per item */
+.includes-list{ border-top:2px solid var(--line); padding:8px 0 0; margin:0; list-style:none; }
+.includes-item{ display:flex; gap:16px; padding:14px 0; border-bottom:1px solid var(--line); font-size:15px; font-weight:600; }
+
+/* links to the other services at the bottom */
+.other-services{ margin-top:64px; border-top:2px solid var(--line); padding-top:24px; }
+
+
+/* ---------- 2. Projects page ---------- */
+.project-body{ font-size:15px; color:var(--ink-soft); margin:0 0 16px; max-width:48ch; }

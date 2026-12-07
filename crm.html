@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>CRM | Get Construction</title>
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="stylesheet" href="css/crm.css">
+</head>
+<body>
+  <a class="skip-link" href="#view">Skip to main content</a>
+
+  <!-- ===== TOP BAR: section buttons, who is logged in, log out ===== -->
+  <header class="bar">
+    <div class="brand">Get Construction <span>CRM</span></div>
+    <nav id="nav" aria-label="CRM sections">
+      <button type="button" class="nav-btn" data-view="leads">Leads</button>
+      <!-- "admin-only" parts are hidden for team members -->
+      <button type="button" class="nav-btn admin-only" data-view="projects">Projects</button>
+      <button type="button" class="nav-btn admin-only" data-view="team">Team</button>
+      <span id="who"></span>
+      <a class="btn" href="index.html">Website</a>
+      <button type="button" class="btn" id="logout">Log out</button>
+    </nav>
+  </header>
+
+  <!-- ===== MAIN AREA =====
+       js/crm.js draws the Leads, Projects or Team section in here -->
+  <main id="view" tabindex="-1"></main>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="vendor/jquery.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/database.js"></script>
+  <script src="js/crm.js"></script>
+</body>
+</html>

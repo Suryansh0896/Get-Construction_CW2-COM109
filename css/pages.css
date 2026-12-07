@@ -1,0 +1,63 @@
+/* ==========================================================
+   Get Construction - pages.css
+   Styles for: gallery.html, about.html, reviews.html, faq.html
+   (loaded after styles.css, so it can use its colours and classes)
+
+   1. Gallery page
+   2. About page
+   3. Reviews page
+   4. FAQ page
+   ========================================================== */
+
+
+/* ---------- 1. Gallery page ---------- */
+/* filter buttons */
+.gal-filters{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:32px; padding-bottom:24px; border-bottom:1px solid var(--line); }
+.gal-filter{ border:1px solid var(--line); border-radius:980px; background:rgba(255,255,255,.04); font-size:14px; font-weight:500; padding:9px 18px; min-height:40px; cursor:pointer; color:var(--ink); transition:all .2s ease; }
+.gal-filter:hover{ background:rgba(255,255,255,.12); }
+.gal-filter .dot{ display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--accent); margin-left:10px; vertical-align:middle; box-shadow:0 0 8px var(--accent); }
+
+/* each photo + caption; they slide in from opposite sides when .in-view is added */
+.gal-list{ display:grid; gap:clamp(28px,6vh,72px); }
+.gal-figure{ margin:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); align-items:stretch; gap:0; border-radius:var(--radius); overflow:hidden; border:1px solid var(--line); transition:transform .4s cubic-bezier(.2,.7,.3,1), box-shadow .4s ease; will-change:transform; }
+.gal-figure:hover{ transform:perspective(1100px) translate3d(0,-8px,24px) rotateX(2deg); box-shadow:0 30px 70px rgba(0,0,0,.6); }
+.gal-figure .img-tile{ border-radius:0; }
+.gal-figure .slide{ opacity:0; transition:opacity .8s ease, transform .9s cubic-bezier(.2,.7,.3,1); }
+.gal-figure .slide-img{ transform:translate3d(-56px,0,0); }
+.gal-figure .slide-text{ transform:translate3d(56px,0,0); transition-delay:.12s; background:var(--card); backdrop-filter:blur(18px); display:flex; flex-direction:column; justify-content:center; gap:14px; padding:clamp(24px,3.4vw,48px); }
+.gal-figure.in-view .slide{ opacity:1; transform:translate3d(0,0,0); }
+.gal-figure.flip .slide-img{ order:2; }     /* every second photo swaps sides */
+.gal-figure.flip .slide-text{ order:1; }
+.gal-title{ font-size:clamp(24px,3vw,38px); font-weight:900; letter-spacing:-0.025em; line-height:1.05; }
+.gal-text{ font-size:16px; line-height:1.5; color:var(--ink-soft); max-width:44ch; text-wrap:pretty; }
+
+
+/* ---------- 2. About page ---------- */
+.body-lg{ font-size:18px; color:var(--ink-soft); margin:0 0 20px; max-width:56ch; text-wrap:pretty; }
+.body-lg-last{ margin-bottom:36px; }   /* extra space before the button */
+
+/* black credentials box under the team photo */
+.cred-list{ background:rgba(0,0,0,.6); border:1px solid var(--line); border-radius:22px; color:#f3f2f2; padding:28px; margin:0; list-style:none; }
+.cred-item{ padding:14px 0; border-bottom:1px solid rgba(243,242,242,.25); }
+.cred-big{ font-size:20px; font-weight:900; letter-spacing:-0.02em; margin:0; }
+.cred-small{ font-size:13px; color:#bab6b6; margin:4px 0 0; }
+
+/* "How a job runs" - four step cards */
+.how{ margin-top:72px; border-top:2px solid var(--line); padding-top:40px; }
+.steps-grid{ grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:32px; background:none; list-style:none; padding:0; margin:0; }
+.step-card{ border-top:2px solid var(--accent); padding:16px 20px 20px; }
+.step-body{ font-size:15px; color:var(--ink-mute); margin:0; }
+
+
+/* ---------- 3. Reviews page ---------- */
+/* (the review cards themselves are in styles.css because the home page uses them too) */
+.stars{ font-size:13px; letter-spacing:.2em; color:var(--accent); margin-bottom:18px; }
+
+
+/* ---------- 4. FAQ page ---------- */
+.faq-item{ margin-bottom:10px; padding:0 20px; }
+.faq-summary{ list-style:none; cursor:pointer; padding:20px 0; font-size:18px; font-weight:800; letter-spacing:-0.01em; display:flex; gap:16px; align-items:baseline; }
+.faq-item .faq-num{ color:var(--accent); font-size:12px; font-weight:600; letter-spacing:.1em; }
+.faq-answer{ font-size:16px; color:var(--ink-soft); margin:0 0 22px; padding-left:44px; max-width:62ch; text-wrap:pretty; }
+.side-text{ font-size:17px; color:var(--ink-soft); margin:0 0 32px; max-width:44ch; }
+.side-text-narrow{ max-width:40ch; margin-bottom:24px; }

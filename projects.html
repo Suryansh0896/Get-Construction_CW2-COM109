@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects | Get Construction</title>
+  <meta name="description" content="Recent private garden projects, from survey to handover.">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/services.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ===== BACKGROUND VIDEO =====
+       Fixed behind the page. js/main.js moves it forward as you scroll down. -->
+  <div id="bg-layer" aria-hidden="true">
+    <img src="assets/images/hero-poster.jpg" alt="">
+    <video id="bg-video" src="assets/video/hero-video-v2.mp4" poster="assets/images/hero-poster.jpg" preload="auto" muted playsinline></video>
+  </div>
+  <div id="bg-veil" aria-hidden="true"></div>
+  <!-- red bar along the bottom that shows how far down the page you are -->
+  <div id="scroll-bar-track" aria-hidden="true"><div id="scroll-bar"></div></div>
+
+  <!-- ===== HEADER: logo and main menu ===== -->
+  <header class="site-header">
+    <div class="inner">
+      <a href="index.html" class="brand">
+        <img src="assets/images/logo.png" alt="Get Construction home">
+        <span class="brand-name">Get Construction<span class="brand-sub">Gardens &amp; Landscapes</span></span>
+      </a>
+      <!-- menu button: only visible on phones -->
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="main-nav">
+        <span class="nav-toggle-bars" aria-hidden="true"></span><span class="visually-hidden">Menu</span>
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="projects.html" class="active" aria-current="page">Projects</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="about.html">About</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="faq.html">FAQ</a>
+        <a href="#quote" class="btn btn-accent btn-sm">Get a free quote →</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-wrap">
+    <!-- ===== MAIN CONTENT ===== -->
+    <main id="main" class="wrap-narrow page">
+      <!-- page heading card -->
+      <div class="card-pad tilt-card mb-18">
+        <p class="eyebrow">Projects</p>
+        <h1 class="page-title">Private gardens, start to finish.</h1>
+        <p class="lede">A selection of recent builds. Each one started as a survey and a drawing before any groundwork began.</p>
+      </div>
+      <!-- one card per project: photo, type, title, description, scope -->
+      <div class="grid-auto cols-420">
+        <article class="tilt-card" data-tilt>
+          <div class="img-tile ratio-16-10"><img src="assets/images/bromley.jpg" alt="Sloping rear garden, levelled in three terraces" loading="lazy"></div>
+          <div class="pad-24">
+            <p class="eyebrow mb-10">Garden design · Paving</p>
+            <h2 class="project-title">Sloping rear garden, levelled in three terraces</h2>
+            <p class="project-body">A 1.4m fall across the plot resolved into three porcelain terraces with retaining walls and planted risers, so the whole garden became usable from the back door.</p>
+            <p class="meta-line ruled">Survey · Groundworks · Retaining · Paving · Planting</p>
+          </div>
+        </article>
+        <article class="tilt-card" data-tilt>
+          <div class="img-tile ratio-16-10"><img src="assets/images/driveway-4.jpg" alt="Resin-bound front driveway and entrance" loading="lazy"></div>
+          <div class="pad-24">
+            <p class="eyebrow mb-10">Driveways</p>
+            <h2 class="project-title">Resin-bound front driveway and entrance</h2>
+            <p class="project-body">Existing slabs lifted, a permeable base built up, and a resin-bound surface laid seamless to the new granite kerb line.</p>
+            <p class="meta-line ruled">Excavation · Permeable base · Resin-bound · Kerbs</p>
+          </div>
+        </article>
+        <article class="tilt-card" data-tilt>
+          <div class="img-tile ratio-16-10"><img src="assets/images/silva-1.jpg" alt="Raised hardwood deck with evening lighting" loading="lazy"></div>
+          <div class="pad-24">
+            <p class="eyebrow mb-10">Decking · Lighting</p>
+            <h2 class="project-title">Raised hardwood deck with evening lighting</h2>
+            <p class="project-body">A raised deck set level with the kitchen floor, with step lights and low uplighting into the planting behind it.</p>
+            <p class="meta-line ruled">Substructure · Hardwood deck · Balustrade · Lighting</p>
+          </div>
+        </article>
+        <article class="tilt-card" data-tilt>
+          <div class="img-tile ratio-16-10"><img src="assets/images/project-3.jpg" alt="Slatted screening and mixed borders" loading="lazy"></div>
+          <div class="pad-24">
+            <p class="eyebrow mb-10">Fencing · Planting</p>
+            <h2 class="project-title">Slatted screening and mixed borders</h2>
+            <p class="project-body">Slatted screens along two boundaries to shelter the garden from wind, with deep borders planted for structure through winter.</p>
+            <p class="meta-line ruled">Posts and screens · Soil prep · Planting plan</p>
+          </div>
+        </article>
+        <article class="tilt-card" data-tilt>
+          <div class="img-tile ratio-16-10"><img src="assets/images/eltham.jpg" alt="Sandstone patio sized for the table" loading="lazy"></div>
+          <div class="pad-24">
+            <p class="eyebrow mb-10">Patios</p>
+            <h2 class="project-title">Sandstone patio sized for the table</h2>
+            <p class="project-body">A seating area set out around the furniture rather than the other way round, drained away from the house and edged into the lawn.</p>
+            <p class="meta-line ruled">Layout · Sandstone paving · Falls · Edging</p>
+          </div>
+        </article>
+        <article class="tilt-card" data-tilt>
+          <div class="img-tile ratio-16-10"><img src="assets/images/bexley-3.jpg" alt="Whole-garden rebuild, design to handover" loading="lazy"></div>
+          <div class="pad-24">
+            <p class="eyebrow mb-10">Landscaping</p>
+            <h2 class="project-title">Whole-garden rebuild, design to handover</h2>
+            <p class="project-body">Cleared, re-levelled and rebuilt over five weeks: paving, lawn, beds, lighting and a new side gate, all from one drawing.</p>
+            <p class="meta-line ruled">Full design and build · Maintenance ongoing</p>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div>
+          <img src="assets/images/logo.png" alt="Get Construction" class="footer-logo">
+          <p class="footer-blurb">Garden design, landscaping and hard surfacing for private homes. Free itemised quotes, guaranteed workmanship.</p>
+        </div>
+        <nav aria-labelledby="f-services">
+          <h2 class="footer-h" id="f-services">Services</h2>
+          <div class="footer-links">
+            <a href="service-garden-design.html">Garden Design</a>
+            <a href="service-landscaping.html">Landscaping</a>
+            <a href="service-paving.html">Paving</a>
+            <a href="service-driveways.html">Driveways</a>
+            <a href="service-fencing.html">Fencing</a>
+            <a href="service-garden-lighting.html">Garden Lighting</a>
+            <a href="service-decking.html">Decking</a>
+            <a href="service-planting.html">Planting</a>
+            <a href="service-patios.html">Patios</a>
+          </div>
+        </nav>
+        <nav aria-labelledby="f-company">
+          <h2 class="footer-h" id="f-company">Company</h2>
+          <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="services.html">Services</a>
+            <a href="projects.html">Projects</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="about.html">About</a>
+            <a href="reviews.html">Reviews</a>
+            <a href="faq.html">FAQ</a>
+          </div>
+        </nav>
+        <div>
+          <h2 class="footer-h">Get in touch</h2>
+          <address class="footer-links footer-address">
+            <a href="tel:+447578128920">+44&nbsp;7578&nbsp;128920</a>
+            <a href="mailto:sales@maconstructionandlandscaping.uk">sales@maconstructionandlandscaping.uk</a>
+            <span class="footer-hours">Mon–Sat, 8am–6pm</span>
+          </address>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="row">
+          <span>© <span id="year">2026</span> Get Construction</span>
+          <span>FMB &amp; TrustMark accredited</span>
+          <span class="push-right">COM109 Client-Side Development coursework</span>
+          <a href="login.html" class="btn btn-outline btn-sm">Staff login</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===== QUOTE FORM (pop-up) =====
+       Hidden until a link with href="#quote" is clicked. js/quote.js shows one
+       step at a time, checks it, then saves the request to the CRM database. -->
+  <div id="quote-dialog" role="dialog" aria-modal="true" aria-label="Request a quote" tabindex="-1">
+    <div id="quote-panel">
+
+      <form id="quote-form" class="q-sheet" novalidate>
+        <!-- step counter, close button and progress bars -->
+        <div class="q-top">
+          <span class="step-mark-label" id="q-step-label">Step 01 / 03</span>
+          <button type="button" class="q-x" id="q-close" aria-label="Close">✕</button>
+        </div>
+        <div class="step-track" aria-hidden="true">
+          <div class="step-mark-bar filled" id="q-bar-1"></div>
+          <div class="step-mark-bar" id="q-bar-2"></div>
+          <div class="step-mark-bar" id="q-bar-3"></div>
+        </div>
+
+        <!-- summary sentence, updated as the visitor fills in the form -->
+        <p class="q-brief" id="q-brief" aria-live="polite"></p>
+
+        <!-- STEP 1: which services -->
+        <div class="q-body" id="q-step-1">
+          <h2>What can we build for you?</h2>
+          <p class="q-hint">Pick one or more.</p>
+          <div class="q-tiles" role="group" aria-label="Services">
+            <label class="q-tile"><input type="checkbox" name="q-service" value="Garden Design"><img src="assets/images/hero-poster.jpg" alt=""><span>Garden Design</span></label>
+            <label class="q-tile"><input type="checkbox" name="q-service" value="Landscaping"><img src="assets/images/project-1.jpg" alt=""><span>Landscaping</span></label>
+            <label class="q-tile"><input type="checkbox" name="q-service" value="Paving"><img src="assets/images/project-2.jpg" alt=""><span>Paving</span></label>
+            <label class="q-tile"><input type="checkbox" name="q-service" value="Driveways"><img src="assets/images/driveway-4.jpg" alt=""><span>Driveways</span></label>
+            <label class="q-tile"><input type="checkbox" name="q-service" value="Fencing"><img src="assets/images/project-3.jpg" alt=""><span>Fencing</span></label>
+            <label class="q-tile"><input type="checkbox" name="q-service" value="Garden Lighting"><img src="assets/images/gallery-project-35.jpg" alt=""><span>Garden Lighting</span></label>
+            <label class="q-tile"><input type="checkbox" name="q-service" value="Decking"><img src="assets/images/silva-1.jpg" alt=""><span>Decking</span></label>
+            <label class="q-tile"><input type="checkbox" name="q-service" value="Planting"><img src="assets/images/project-4.jpg" alt=""><span>Planting</span></label>
+            <label class="q-tile"><input type="checkbox" name="q-service" value="Patios"><img src="assets/images/bromley-garden-6.jpg" alt=""><span>Patios</span></label>
+            <label class="q-tile"><input type="checkbox" name="q-service" value="Other" id="q-other-box"><span>Something else</span></label>
+          </div>
+          <div class="field" id="q-other-field" hidden>
+            <label class="label" for="q-other">Tell us what it is</label>
+            <input type="text" id="q-other" placeholder="e.g. garden room, retaining wall">
+          </div>
+        </div>
+
+        <!-- STEP 2: address and budget -->
+        <div class="q-body" id="q-step-2" hidden>
+          <h2>Where is it, and what’s the budget?</h2>
+          <p class="q-hint">So we can confirm we cover you and find the property.</p>
+          <div class="q-row">
+            <div class="field">
+              <label class="label" for="q-flat">House number / name *</label>
+              <input type="text" id="q-flat" autocomplete="address-line1" placeholder="12">
+            </div>
+            <div class="field">
+              <label class="label" for="q-postcode">Postcode *</label>
+              <input type="text" id="q-postcode" autocomplete="postal-code" placeholder="BR1 2AB">
+            </div>
+            <div class="field">
+              <label class="label" for="q-street">Street (optional)</label>
+              <input type="text" id="q-street" autocomplete="address-line2">
+            </div>
+          </div>
+          <fieldset class="field q-fieldset">
+            <legend class="label">Budget in mind</legend>
+            <div class="q-pills">
+              <label class="choice-btn"><input type="radio" name="q-budget" value="Under £5k">Under £5k</label>
+              <label class="choice-btn"><input type="radio" name="q-budget" value="£5k – £15k">£5k – £15k</label>
+              <label class="choice-btn"><input type="radio" name="q-budget" value="£15k – £30k">£15k – £30k</label>
+              <label class="choice-btn"><input type="radio" name="q-budget" value="£30k – £50k">£30k – £50k</label>
+              <label class="choice-btn"><input type="radio" name="q-budget" value="£50k+">£50k+</label>
+              <label class="choice-btn"><input type="radio" name="q-budget" value="Not sure yet">Not sure yet</label>
+            </div>
+          </fieldset>
+        </div>
+
+        <!-- STEP 3: contact details -->
+        <div class="q-body" id="q-step-3" hidden>
+          <h2>Who should we call back?</h2>
+          <p class="q-hint">Phone or email — whichever you prefer. We reply within one working day.</p>
+          <div class="field">
+            <label class="label" for="q-name">Your name *</label>
+            <input type="text" id="q-name" autocomplete="name">
+          </div>
+          <div class="q-row">
+            <div class="field">
+              <label class="label" for="q-phone">Phone</label>
+              <input type="tel" id="q-phone" autocomplete="tel" placeholder="07700 900123">
+            </div>
+            <div class="field">
+              <label class="label" for="q-email">Email</label>
+              <input type="email" id="q-email" autocomplete="email" placeholder="name@example.com">
+            </div>
+          </div>
+          <div class="field">
+            <label class="label" for="q-notes">Anything else? (optional)</label>
+            <textarea id="q-notes" rows="2" maxlength="1000"></textarea>
+          </div>
+        </div>
+
+        <!-- error message and Back / Continue buttons -->
+        <div class="q-error" id="q-error" role="alert"></div>
+        <div class="q-foot">
+          <span class="q-hint" id="q-hint">3 steps · about a minute · no obligation</span>
+          <button type="button" class="btn btn-outline" id="q-back" hidden>← Back</button>
+          <button type="submit" class="btn btn-accent" id="q-next">Continue →</button>
+        </div>
+      </form>
+
+      <!-- shown after the request is sent -->
+      <div class="q-sheet q-done" id="q-done" hidden>
+        <div class="q-tick" aria-hidden="true">✓</div>
+        <h2 id="q-done-title" tabindex="-1">Request received.</h2>
+        <p class="q-brief" id="q-done-brief"></p>
+        <p class="q-hint">Your reference is <b id="q-ref"></b>.</p>
+        <ol class="q-next">
+        <li><b>Site visit</b><span>We walk the garden, measure it and check levels, drainage and access.</span></li>
+        <li><b>Drawing and quote</b><span>A plan you can see, with an itemised price against it. Revisions included.</span></li>
+        <li><b>Build</b><span>One team on site, in a set sequence, with the garden left clean each day.</span></li>
+        </ol>
+        <div class="q-foot">
+          <a href="tel:+447578128920" class="btn btn-outline">Call&nbsp;+44&nbsp;7578&nbsp;128920</a>
+          <button type="button" class="btn btn-accent" id="q-done-close">Done</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="vendor/jquery.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/quote.js"></script>
+</body>
+</html>

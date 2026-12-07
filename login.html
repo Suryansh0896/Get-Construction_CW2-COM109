@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Staff login | Get Construction CRM</title>
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="stylesheet" href="css/crm.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ===== TOP BAR ===== -->
+  <header class="bar">
+    <div class="brand">Get Construction <span>CRM</span></div>
+    <a class="btn" href="index.html">← Back to website</a>
+  </header>
+
+  <!-- ===== LOGIN FORM (checked by js/login.js) ===== -->
+  <main id="main">
+    <form id="login-form" class="card login" novalidate>
+      <h1>Staff login</h1>
+      <p class="hint">Sign in to see and manage quote requests and enquiries from the website.</p>
+
+      <label>Email
+        <input type="email" id="login-email" name="email" autocomplete="username" aria-describedby="login-error">
+      </label>
+      <label>Password
+        <input type="password" id="login-password" name="password" autocomplete="current-password" aria-describedby="login-error">
+      </label>
+
+      <div class="error" id="login-error" role="alert"></div>
+      <button class="btn primary" type="submit">Log in</button>
+
+      <!-- demo accounts for testing (from js/database.js) -->
+      <div class="demo-logins">
+        <strong>Demo accounts</strong> (from <code>js/database.js</code>)<br>
+        Admin: <code>admin@getconstruction.example</code> / <code>admin123</code><br>
+        Team: <code>sam@getconstruction.example</code> / <code>team1234</code>
+      </div>
+    </form>
+  </main>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="vendor/jquery.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/database.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

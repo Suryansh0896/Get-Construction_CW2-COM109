@@ -1,0 +1,131 @@
+/* ==========================================================
+   Get Construction - crm.css (login.html and crm.html)
+   Same dark glass look as the website.
+
+   1. Fonts and colours
+   2. Basic page styles
+   3. Small uppercase labels
+   4. Top bar and buttons
+   5. Login page
+   6. Leads: filters and lead cards
+   7. Open lead: details, forms, visits, money
+   8. Tables (projects, team) and totals
+   9. Accessibility helpers and small screens
+   ========================================================== */
+
+/* ---------- 1. Fonts and colours ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --ink: #f5f5f7; --soft: #c7c7cc; --mute: #8e8e93; --line: rgba(255,255,255,.12);
+  --bg: #050505; --card: rgba(28,28,30,.8); --field: rgba(255,255,255,.06);
+  --accent: #ec4127; --accent-fill: #cf2e17; --green: #30d158; --red: #ff6b55;
+  --mono: "JetBrains Mono", ui-monospace, monospace; --radius: 18px;
+  color-scheme: dark;
+}
+/* ---------- 2. Basic page styles ---------- */
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: radial-gradient(1200px 600px at 80% -10%, rgba(232,55,28,.14), transparent 60%), var(--bg); background-attachment: fixed; color: var(--ink); font: 15px/1.5 "Inter Tight", -apple-system, system-ui, sans-serif; letter-spacing: -0.01em; -webkit-font-smoothing: antialiased; }
+button, input, select, textarea { font: inherit; color: inherit; }
+input, select, textarea { padding: 9px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--field); max-width: 100%; transition: border-color .2s ease; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+select option { background: #1c1c1e; }
+input[type=checkbox] { accent-color: var(--accent); width: 16px; height: 16px; padding: 0; }
+/* "admin-only" parts are hiden unless crm.js adds class "is-admin" to <body> */
+[hidden], body:not(.is-admin) .admin-only { display: none !important; }
+a { color: var(--accent); }
+
+/* ---------- 3. Small uppercase labels ---------- */
+.login label, .form label, section h2, th, .pill, .brand span { font-family: var(--mono); text-transform: uppercase; letter-spacing: .14em; font-size: 10px; font-weight: 500; }
+
+/* ---------- 4. Top bar and buttons ---------- */
+.bar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 20px; background: rgba(10,10,12,.62); border-bottom: 1px solid var(--line); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); }
+.brand { font-weight: 600; }
+.brand span { color: var(--accent); margin-left: 8px; }
+#nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+#who { font-size: 13px; color: var(--mute); margin: 0 8px; }
+.nav-btn { background: none; color: var(--soft); border: 0; border-radius: 980px; padding: 7px 14px; cursor: pointer; font-weight: 500; transition: all .2s ease; }
+.nav-btn:hover { color: var(--ink); }
+.nav-btn.active { background: var(--ink); color: #0a0a0a; }
+.btn { display: inline-block; padding: 8px 16px; border: 1px solid rgba(255,255,255,.3); border-radius: 980px; color: var(--ink); background: rgba(255,255,255,.04); text-decoration: none; font-weight: 600; font-size: 13px; cursor: pointer; transition: all .2s ease; }
+.btn:hover { background: var(--ink); color: #0a0a0a; transform: translateY(-1px); }
+.btn.primary { background: var(--accent-fill); border-color: var(--accent-fill); color: #fff; }
+.btn.primary:hover { background: #c92c14; border-color: #c92c14; color: #fff; box-shadow: 0 8px 24px rgba(232,55,28,.4); }
+.btn.danger { color: var(--red); border-color: rgba(255,107,85,.4); }
+.btn.danger:hover { background: var(--red); color: #0a0a0a; }
+
+main { max-width: 1100px; margin: 0 auto; padding: 28px 16px 80px; }
+.card, .lead, .empty, table { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+.card { padding: 20px; }
+/* ---------- 5. Login page ---------- */
+.login { max-width: 400px; margin: 10vh auto 0; padding: 32px; display: grid; gap: 16px; box-shadow: 0 40px 80px rgba(0,0,0,.5); }
+.login h1 { margin: 0 0 4px; font-size: 30px; font-weight: 700; letter-spacing: -0.03em; }
+.login label, .form label { display: grid; gap: 6px; color: var(--mute); }
+.login label input, .form label input, .form label select, .form label textarea { font: 15px "Inter Tight", system-ui, sans-serif; text-transform: none; letter-spacing: 0; color: var(--ink); }
+.login .btn { padding: 12px; font-size: 15px; }
+.login a { font-size: 13px; color: var(--mute); text-decoration: none; }
+.error { color: var(--red); font-size: 13px; font-weight: 600; min-height: 1em; }
+
+/* ---------- 6. Leads: filters and lead cards ---------- */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 18px; }
+.tab { padding: 7px 14px; border: 1px solid var(--line); border-radius: 980px; background: rgba(255,255,255,.04); color: var(--soft); cursor: pointer; font-size: 13px; font-weight: 500; text-transform: capitalize; transition: all .2s ease; }
+.tab:hover { color: var(--ink); background: rgba(255,255,255,.1); }
+.tab.active { background: var(--ink); color: #0a0a0a; border-color: var(--ink); }
+.filters input { margin-left: auto; min-width: min(100%, 260px); border-radius: 980px; padding-left: 16px; }
+
+.list { display: grid; gap: 12px; }
+.empty { padding: 48px; text-align: center; color: var(--mute); }
+.lead { overflow: hidden; border-left: 3px solid rgba(255,255,255,.18); transition: border-color .2s ease, background .2s ease; }
+.lead:hover, .lead[open] { background: rgba(36,36,40,.9); }
+.lead.status-new { border-left-color: var(--accent); }
+.lead.status-won { border-left-color: var(--green); }
+.lead summary { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 16px 20px; }
+.lead summary::-webkit-details-marker { display: none; }
+.who { font-weight: 600; font-size: 17px; letter-spacing: -0.02em; }
+.meta, .when { font-size: 13px; color: var(--mute); }
+.when { text-align: right; }
+.when strong { color: var(--ink); }
+.pill { display: inline-block; padding: 2px 8px; border: 1px solid var(--line); border-radius: 980px; color: var(--accent); margin-right: 8px; }
+/* ---------- 7. Open lead: details, forms, visits, money ---------- */
+.body { padding: 0 20px 20px; display: grid; gap: 22px; }
+.fields { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 20px; margin: 0; border-top: 1px solid var(--line); padding-top: 16px; }
+.fields dt { color: var(--mute); font-size: 13px; }
+.fields dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+section h2 { margin: 0 0 10px; color: var(--accent); }
+.form { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+.form textarea { width: min(100%, 520px); min-height: 60px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.in { color: var(--green); font-weight: 600; }
+.out { color: var(--red); font-weight: 600; }
+
+/* ---------- 8. Tables (projects, team) and totals ---------- */
+table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; overflow: hidden; }
+th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: 0; }
+th { color: var(--mute); }
+.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.scroll { overflow-x: auto; }
+.totals { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+.totals .card { flex: 1 1 200px; color: var(--mute); font-size: 13px; }
+.totals b { display: block; font-size: 32px; font-weight: 700; letter-spacing: -0.03em; margin: 4px 0; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 560px) { .fields { grid-template-columns: 1fr; } .when { text-align: left; } }
+
+/* ---------- 9. Accessibility helpers and small screens ---------- */
+.skip-link { position: absolute; left: 16px; top: -80px; z-index: 10; background: var(--accent-fill); color: #fff; padding: 10px 18px; border-radius: 980px; font-weight: 600; text-decoration: none; transition: top .2s ease; }
+.skip-link:focus { top: 12px; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.login p.hint { margin: 0; font-size: 13px; color: var(--mute); }
+.demo-logins { margin: 0; padding: 12px 14px; border: 1px dashed var(--line); border-radius: 12px; font-size: 13px; color: var(--soft); }
+.demo-logins code { font-family: var(--mono); font-size: 12px; color: var(--ink); }
+.lead summary { width: 100%; }
+.status-word { text-transform: capitalize; }
+.visit-note { white-space: pre-wrap; }
+.mt-8 { margin-top: 8px; }
+.amount-input { width: 110px; }
+.section-title { margin: 24px 0 8px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.toolbar h1 { margin: 0; font-size: 28px; letter-spacing: -0.03em; }
+.saved-msg { color: var(--green); font-size: 13px; font-weight: 600; }
+@media (max-width: 560px) { .bar { padding: 10px 12px; } #who { width: 100%; margin: 4px 0; } }
